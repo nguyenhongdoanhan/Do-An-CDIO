@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="checkLogin()">
+
+<div class="sidebar">
+    <h2>🎙 TextToSpeech</h2>
+    <div onclick="next('dashboard.html')">🏠 Trang chủ</div>
+    <div onclick="next('text.html')">📝 Văn bản → Giọng nói</div>
+    <div onclick="next('subtitle.html')">🎬 Phụ đề → Giọng nói</div>
+    <div onclick="next('project.html')">📁 Dự án</div>
+    <div onclick="next('voiceclone.html')">🎤 Nhân bản giọng</div>
+    <div onclick="next('pricing.html')">💎 Gói cước</div>
+    <div onclick="logout()">🚪 Đăng xuất</div>
+</div>
+
+<div class="main">
+
+    <h1>Chào mừng trở lại 👋</h1>
+
+    <div class="grid">
+
+        <div class="card" onclick="next('text.html')">
+            <h3>📝 Chuyển văn bản</h3>
+            <p>Tạo giọng nói từ văn bản AI</p>
+        </div>
+
+        <div class="card" onclick="next('subtitle.html')">
+            <h3>🎬 Lồng tiếng video</h3>
+            <p>Tạo giọng nói từ phụ đề</p>
+        </div>
+
+        <div class="card" onclick="next('voiceclone.html')">
+            <h3>🎤 Nhân bản giọng</h3>
+            <p>Tạo giọng nói giống bạn</p>
+        </div>
+
+        <div class="card" onclick="next('project.html')">
+            <h3>📁 Dự án của tôi</h3>
+            <p>Quản lý file đã tạo</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

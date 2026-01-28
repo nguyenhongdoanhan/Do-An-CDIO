@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thư viện giọng | TextToSpeech</title>
+  <link rel="stylesheet" href="voice-library.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">TT</div>
+      <div>
+        <strong>TextToSpeech</strong>
+        <span>AI Conversion</span>
+      </div>
+    </div>
+
+    <nav>
+      <a href="text-to-speech.html">Chuyển văn bản</a>
+      <a href="subtitle.html">Chuyển phụ đề</a>
+      <a href="projects.html">Dự án</a>
+      <a href="voice-clone.html">Nhân bản giọng</a>
+      <a class="active" href="voice-library.html">Thư viện giọng</a>
+      <a href="#">Mua gói cước</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOP BAR -->
+    <div class="top">
+      <div class="tabs">
+        <span>Giọng của tôi</span>
+        <span class="active">Giọng cộng đồng</span>
+        <span>Giọng yêu thích</span>
+      </div>
+
+      <button class="btn-create">＋ Tạo giọng</button>
+    </div>
+
+    <!-- FILTER -->
+    <div class="filter">
+      <input type="text" placeholder="Tìm kiếm bằng từ khóa liên quan">
+      <select><option>Lĩnh vực</option></select>
+      <select><option>Ngôn ngữ</option></select>
+      <select><option>Vùng miền</option></select>
+    </div>
+
+    <!-- LIST -->
+    <h3>Thịnh hành</h3>
+
+    <div class="voice-list" id="voiceList">
+      <!-- JS render -->
+    </div>
+
+  </main>
+</div>
+
+<script src="voice-library.js"></script>
+</body>
+</html>

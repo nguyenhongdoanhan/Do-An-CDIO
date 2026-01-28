@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dự án của tôi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="checkLogin(); loadProjects();">
+
+<div class="sidebar">
+    <h2>🎙 TextToSpeech</h2>
+    <div onclick="next('dashboard.html')">🏠 Trang chủ</div>
+    <div onclick="next('text.html')">📝 Văn bản → Giọng nói</div>
+    <div onclick="next('subtitle.html')">🎬 Phụ đề → Giọng nói</div>
+    <div class="active">📁 Dự án</div>
+    <div onclick="next('voiceclone.html')">🎤 Nhân bản giọng</div>
+    <div onclick="logout()">🚪 Đăng xuất</div>
+</div>
+
+<div class="main">
+
+    <h1>Dự án của tôi</h1>
+
+    <div id="projectList" class="grid"></div>
+
+</div>
+
+<script src="app.js"></script>
+<script src="project.js"></script>
+</body>
+</html>

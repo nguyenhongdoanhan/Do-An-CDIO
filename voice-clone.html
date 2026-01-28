@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Projects</title>
+</head>
+
+<body>
+
+<div id="sidebar"></div>
+
+<div class="main-content">
+  <h1>Dự án cho nghề:</h1>
+  <h2 id="job"></h2>
+
+  <button onclick="goDashboard()">Vào Dashboard</button>
+</div>
+
+<script>
+const job = localStorage.getItem("job");
+
+if (!job) {
+  window.location.href = "career.html";
+}
+
+document.getElementById("job").innerText = job;
+
+function goDashboard() {
+  window.location.href = "dashboard.html";
+}
+</script>
+
+<script>
+fetch("sidebar.html")
+  .then(res => res.text())
+  .then(html => {
+    document.getElementById("sidebar").innerHTML = html;
+
+    const current = location.pathname.split("/").pop();
+    document.querySelectorAll(".menu a").forEach(link => {
+      if (link.getAttribute("href") === current) {
+        link.classList.add("active");
+      }
+    });
+  });
+</script>
+
+<style>
+.main-content {
+  margin-left: 240px;
+  padding: 20px;
+}
+</style>
+
+</body>
+</html>

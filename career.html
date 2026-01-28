@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Nghề nghiệp | TextToSpeech</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+body { margin: 0; background: #f7f7fb; }
+
+.header {
+  background: #fff;
+  padding: 14px 24px;
+  display: flex;
+  gap: 12px;
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.option {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.option.active {
+  border-color: #2563eb;
+  background: #eef2ff;
+}
+
+.footer {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+button {
+  padding: 10px 26px;
+  border-radius: 8px;
+  border: none;
+  background: gold;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <div class="logo">TT</div>
+  <div>
+    <strong>TextToSpeech</strong><br>
+    <span style="font-size:12px;color:#666">AI Conversion</span>
+  </div>
+</div>
+
+<div class="container">
+  <h1>Nghề nghiệp của bạn là gì?</h1>
+
+  <div class="options">
+    <div class="option" data-job="creator">💡 Nhà sáng tạo nội dung</div>
+    <div class="option" data-job="office">👥 Nhân viên văn phòng</div>
+    <div class="option" data-job="business">📈 Kinh doanh tự do</div>
+    <div class="option" data-job="freelance">⚡ Tự do</div>
+    <div class="option" data-job="teacher">📘 Giáo viên</div>
+    <div class="option" data-job="realestate">💼 Bất động sản</div>
+    <div class="option" data-job="other">❓ Khác</div>
+  </div>
+</div>
+
+<div class="footer">
+  <span>Để sau</span>
+  <button id="btnContinue">Tiếp tục</button>
+</div>
+
+<script>
+let selectedJob = null;
+
+document.querySelectorAll(".option").forEach(opt => {
+  opt.onclick = () => {
+    document.querySelectorAll(".option")
+      .forEach(o => o.classList.remove("active"));
+
+    opt.classList.add("active");
+    selectedJob = opt.dataset.job;
+
+    localStorage.setItem("job", selectedJob);
+  };
+});
+
+document.getElementById("btnContinue").onclick = () => {
+  if (!selectedJob) {
+    alert("Vui lòng chọn nghề nghiệp");
+    return;
+  }
+  window.location.href = "projects.html";
+};
+</script>
+
+</body>
+</html>

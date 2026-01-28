@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subtitle → Speech</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="checkLogin()">
+
+<div class="sidebar">
+    <h2>🎙 TextToSpeech</h2>
+    <div onclick="next('dashboard.html')">🏠 Trang chủ</div>
+    <div onclick="next('text.html')">📝 Văn bản → Giọng nói</div>
+    <div class="active">🎬 Phụ đề → Giọng nói</div>
+    <div onclick="next('project.html')">📁 Dự án</div>
+    <div onclick="next('voiceclone.html')">🎤 Nhân bản giọng</div>
+    <div onclick="logout()">🚪 Đăng xuất</div>
+</div>
+
+<div class="main">
+
+    <h1>Lồng tiếng video bằng AI</h1>
+
+    <div class="tts-box">
+
+        <label>Tải file phụ đề (.srt)</label>
+        <input type="file" id="subtitleFile" accept=".srt" />
+
+        <label style="margin-top:15px;">Hoặc tải video</label>
+        <input type="file" id="videoFile" accept="video/*" />
+
+        <div class="row">
+            <div class="select-box">
+                <label>Giọng đọc</label>
+                <select id="voice">
+                    <option>Giọng nữ AI</option>
+                    <option>Giọng nam AI</option>
+                    <option>MC truyền cảm</option>
+                </select>
+            </div>
+
+            <div class="select-box">
+                <label>Ngôn ngữ</label>
+                <select>
+                    <option>Tiếng Việt</option>
+                    <option>English</option>
+                    <option>Japanese</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="primary-btn" onclick="generateDub()">🎧 Tạo lồng tiếng AI</button>
+
+        <div id="result" class="result-box" style="display:none;">
+            <h3>Kết quả audio</h3>
+            <audio controls id="audioPlayer"></audio>
+            <button class="secondary-btn" onclick="saveProject()">💾 Lưu vào dự án</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+<script src="subtitle.js"></script>
+</body>
+</html>
